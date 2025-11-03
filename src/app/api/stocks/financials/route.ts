@@ -30,9 +30,7 @@ export async function GET(request: NextRequest) {
     if (earningsData && earningsData.length > 0) {
       const latest = earningsData[earningsData.length - 1];
       if (latest.earnings && latest.date) {
-        latestEarnings = `${latest.earnings.fmt || latest.earnings.raw} (${
-          latest.date
-        })`;
+        latestEarnings = `${latest.earnings} (${latest.date})`;
       }
     }
 
@@ -85,9 +83,7 @@ export async function POST(request: NextRequest) {
           if (earningsData && earningsData.length > 0) {
             const latest = earningsData[earningsData.length - 1];
             if (latest.earnings && latest.date) {
-              latestEarnings = `${latest.earnings.fmt || latest.earnings.raw} (${
-                latest.date
-              })`;
+              latestEarnings = `${latest.earnings} (${latest.date})`;
             }
           }
 
